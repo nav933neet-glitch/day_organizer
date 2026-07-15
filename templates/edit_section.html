@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Section</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/edit_section.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>Edit Section</h1>
+        <p>Update the section details below.</p>
+
+        <form method="POST">
+
+            <label for="task_name">Section Name</label>
+            <input type="text" id="section_name" name="section_name" value="{{ section.name }}" required>
+
+            <div class="buttons">
+                <button class="save-btn" type="submit">Save Changes</button>
+                <a href="{{ url_for('tasks') }}" class="cancel-btn">Cancel</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+/* Body */
+body{
+    background:#f4f6f9;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.back-btn{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+.back-btn:hover{
+    background:#1D4ED8;
+    transform:translateY(-2px);
+}
+/* Dashboard Container */
+.dashboard-cards{
+    width:100%;
+    max-width:1200px;
+}
+
+/* Welcome Heading */
+.dashboard-cards h2{
+    font-size:38px;
+    text-align: center;
+    color:#1f2937;
+    margin-bottom:8px;
+}
+
+/* Date */
+.dashboard-cards > h3{
+    text-align: center;
+    color:#6b7280;
+    font-weight:500;
+    margin-bottom:35px;
+}
+
+/* Card Layout */
+.dashboard-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+}
+
+/* Keep heading full width */
+.dashboard-cards h2,
+.dashboard-cards > h3{
+    grid-column:1/-1;
+}
+
+/* Card */
+.card{
+    background:#ffffff;
+    border-radius:18px;
+    padding:25px;
+    text-decoration:none;
+    color:#1f2937;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.3s;
+    border:1px solid #e5e7eb;
+}
+
+/* Hover */
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+    border-color:#2563eb;
+}
+
+/* Card Heading */
+.card h3{
+    text-align: center;
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+/* Big Number */
+.card h2{
+    text-align: center;
+    font-size:42px;
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+/* Description */
+.card p{
+    text-align: center;
+    color:#6b7280;
+    font-size:15px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+    body{
+        padding:20px;
+    }
+    .dashboard-cards h2{
+        font-size:30px;
+    }
+    .card h2{
+        font-size:36px;
+    }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Organizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/task.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <a href="{{ url_for('dashboard') }}">
+        Dashboard
+    </a>
+    <h1>My Day Organizer</h1>
+    <h3>{{ today.strftime("%A, %d %B %Y") }}</h3>
+    <hr>
+
+    <!-- ===================== -->
+    <!-- ADD NEW SECTION -->
+    <!-- ===================== -->
+
+    <div class="add-section">
+        <h3>➕ Add New Section</h3>
+
+        <form action="/add_section" method="POST">
+
+            <input
+                type="text"
+                name="section_name"
+                placeholder="Section Name"
+                required>
+
+            <button type="submit">
+                Add Section
+            </button>
+        </form>
+    </div>
+    <hr>
+
+    {% for section in sections %}
+    <section class="section-box">
+        <div class="section-header">
+            <h3>
+                {{ section.name | title }}
+            </h3>
+
+            <!-- Edit Section -->
+            <form action="{{ url_for('edit_section', section_id=section.id) }}" method="GET">
+                <button type="submit">✏ Edit</button>
+            </form>
+
+            <!-- Delete Section -->
+            <form action="{{ url_for('delete_section', section_id=section.id) }}" method="POST">
+                <button type="submit">🗑 Delete</button>
+            </form>
+        </div>
+ 
+        <details open>
+            <summary>Show / Hide Tasks</summary>
+            <br>
+            {% for task in section.tasks %}
+            <div class="task">
+
+                <!-- Complete Task -->
+                <form action="{{ url_for('complete_task', task_id=task.id) }}" method="POST">
+                    <input type="checkbox" name="completed" onchange="this.form.submit()" {% if task.completed %}checked{% endif %}>
+                </form>
+                <span>{{ task.name | title}} - </span>
+                <span>{{ task.target }}</span>
+                <!-- Edit Task -->
+                <form action="{{ url_for('edit_task', task_id=task.id) }}" method="GET">
+                    <button>✏</button>
+                </form>
+                <!-- Delete Task -->
+                <form action="{{ url_for('delete_task', task_id=task.id) }}" method="POST">
+                    <button>🗑</button>
+                </form>
+            </div>
+            {% endfor %}
+
+
+            <!-- ================= -->
+            <!-- ADD TASK -->
+            <!-- ================= -->
+
+                <h4> Add Task</h4>
+                <form action="/add_task" method="POST">
+                    <input type="hidden" name="section_id" value="{{ section.id }}">
+                    <input type="text" name="task_name" placeholder="Task Name" required>
+                    <input type="text" name="target" placeholder="Target (20, 5 km, 2 hr...)" required>
+                    <button type="submit">Add Task</button>
+                </form>
+            <hr>
+
+        </details>
+    </section>
+
+    <br>
+    {% endfor %}
+</div>
+
+</body>
+</html>

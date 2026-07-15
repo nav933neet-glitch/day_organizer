@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>user registration</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/registration.css') }}">
+    </head>
+    <body>
+        <div class="container">
+            <form method="POST" class="register-form">
+                <h2>Create Account</h2>
+                <div class="input-group">
+                    <label for="username">User Name</label>
+                    <input id="username" type="text" name="username" placeholder="Enter your username" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" name="email" placeholder="name@gmail.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password" placeholder="Create a strong password" required>
+                </div>
+                <button type="submit">Sign Up</button>
+                <p>
+                    Already have an account?&nbsp;
+                    <a href="/">Login</a>
+                </p>
+            </form>
+        </div>
+    </body>
+</html>

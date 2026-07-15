@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>otp verifycation</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/registration.css') }}">
+    </head>
+    <body>
+        <div class="container"> 
+        <form action='/verify' method="POST" class="register-form">
+            <div class="input-group"> 
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" value="{{username}}" placeholder="Enter email" readonly>
+            </div>
+            <div class="input-group">
+                <label for="otp">OTP</label>
+                <input type="text" id="otp" name="otp" placeholder="Enter 6-digit OTP" inputmode="numeric" pattern="[0-9]{6}" 
+                maxlength="6" autocomplete="one-time-code" required>
+            </div>
+            <button type="submit">Verify</button>
+        </form>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,256 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body{
+    background:#f4f6f9;
+    color:#1f2937;
+    padding:15px;
+    line-height:1.4;
+}
+
+/* ===========================
+   MAIN CONTAINER
+=========================== */
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+.container h1{
+    text-align:center;
+    font-size:34px;
+    margin-bottom:6px;
+}
+
+.container > h3{
+    text-align:center;
+    color:#6b7280;
+    font-weight:500;
+    margin-bottom:18px;
+}
+
+hr{
+    border:none;
+    border-top:1px solid #dcdfe4;
+    margin:18px 0;
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.add-section,
+.section-box{
+    background:white;
+    border-radius:12px;
+    padding:16px;
+    border:1px solid #e5e7eb;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    margin-bottom:18px;
+}
+
+/* ===========================
+   SECTION HEADER
+=========================== */
+
+.section-header{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:12px;
+}
+
+.section-header h3{
+    flex:1;
+    font-size:22px;
+}
+
+/* ===========================
+   FORMS
+=========================== */
+
+.add-section form,
+form[action="/add_task"]{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+input[type="text"]{
+    flex:1;
+    min-width:180px;
+    padding:10px 12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:15px;
+}
+
+input[type="text"]:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+button{
+    border:none;
+    cursor:pointer;
+    background:#2563eb;
+    color:white;
+    padding:10px 14px;
+    border-radius:8px;
+    transition:.25s;
+    font-size:14px;
+}
+
+button:hover{
+    background:#260bd3;
+}
+
+/* Edit Button */
+
+.section-header form:first-of-type button,
+.task form:nth-child(4) button{
+    background:#f59e0b;
+}
+
+.section-header form:first-of-type button:hover,
+.task form:nth-child(4) button:hover{
+    background:#d97706;
+}
+
+/* Delete Button */
+
+.section-header form:last-of-type button,
+.task form:last-child button{
+    background:#ef4444;
+}
+
+.section-header form:last-of-type button:hover,
+.task form:last-child button:hover{
+    background:#dc2626;
+}
+
+/* ===========================
+   DETAILS
+=========================== */
+
+details summary{
+    cursor:pointer;
+    font-weight:600;
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+details summary:hover{
+    color:#1d4ed8;
+}
+
+/* ===========================
+   TASK
+=========================== */
+
+.task{
+    display:flex;
+    gap:10px;
+    background:#fafafa;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    padding:10px;
+    margin-bottom:8px;
+}
+
+.task input[type="checkbox"]{
+    width:18px;
+    height:18px;
+}
+
+.task span:first-of-type{
+    margin-right:20px;
+}
+
+.task span:last-of-type{
+    margin-right:auto;
+}
+
+/* ===========================
+   HEADINGS
+=========================== */
+
+.add-section h3,
+.section-box h4{
+    margin-bottom:12px;
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .container{
+        max-width:100%;
+    }
+
+    .container h1{
+        font-size:28px;
+    }
+
+    .container > h3{
+        font-size:15px;
+    }
+
+    .section-header{
+        flex-wrap:wrap;
+    }
+
+    .section-header h3{
+        width:100%;
+        margin-bottom:5px;
+    }
+
+    .add-section form,
+    form[action="/add_task"]{
+        flex-direction:column;
+    }
+
+    input[type="text"]{
+        width:100%;
+    }
+
+    .task{
+        flex-wrap:wrap;
+    }
+
+    .task span:first-of-type{
+        width:100%;
+    }
+
+    button{
+        padding:8px 12px;
+        font-size:13px;
+    }
+}

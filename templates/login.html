@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>user login</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/registration.css') }}">
+    </head>
+
+    <body>
+        <div class="container">
+        <form method="POST" class="register-form">
+            <h2>User Login</h2>
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" placeholder="Enter username or email"
+                autocomplete="username" required><br>
+            </div>
+            <button type="submit" name="btn">continue</button>
+            <p>
+                Create an account? &nbsp;
+                <a href="{{ url_for('registration') }}">Register</a>
+            </p>
+        </form>
+        </div>
+    </body>
+</html>
